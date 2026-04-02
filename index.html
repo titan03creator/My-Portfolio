@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Crumbs & Co. — Artisan Cookies</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream: #fdf6ec;
+      --warm-white: #fffaf4;
+      --brown-dark: #2c1a0e;
+      --brown-mid: #7b4a2d;
+      --brown-light: #c27c4a;
+      --caramel: #e8a455;
+      --blush: #f2c9a0;
+      --accent: #d4622a;
+      --text: #2c1a0e;
+      --muted: #9e7a5a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(253, 246, 236, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(194, 124, 74, 0.2);
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--brown-dark);
+    }
+    .logo span { color: var(--accent); font-style: italic; }
+
+    nav { display: flex; gap: 2rem; }
+    nav a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--accent); }
+
+    .cart-btn {
+      position: relative;
+      background: var(--brown-dark);
+      color: var(--cream);
+      border: none;
+      padding: 0.55rem 1.2rem;
+      border-radius: 2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .cart-btn:hover { background: var(--accent); transform: scale(1.03); }
+    .cart-count {
+      background: var(--caramel);
+      color: var(--brown-dark);
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 6rem 5% 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .hero-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      line-height: 1.05;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--brown-dark);
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero-text h1 em { color: var(--accent); font-style: italic; }
+    .hero-text p {
+      margin-top: 1.25rem;
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 420px;
+      animation: fadeUp 0.8s 0.15s ease both;
+    }
+    .hero-cta {
+      margin-top: 2rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.85rem 2rem;
+      border-radius: 3rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(212,98,42,0.3);
+    }
+    .btn-primary:hover { background: #c0521e; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(212,98,42,0.4); }
+    .btn-outline {
+      background: transparent;
+      color: var(--brown-dark);
+      border: 1.5px solid var(--brown-light);
+      padding: 0.85rem 2rem;
+      border-radius: 3rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { background: var(--blush); border-color: var(--caramel); }
+
+    /* Hero illustration */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+    .cookie-big {
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f5c97a, #c27c4a 70%, #7b4a2d);
+      box-shadow: 0 30px 80px rgba(123,74,45,0.35), inset 0 -10px 30px rgba(44,26,14,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+      animation: float 4s ease-in-out infinite;
+      position: relative;
+    }
+    .cookie-big::after {
+      content: '';
+      position: absolute;
+      inset: 10px;
+      border-radius: 50%;
+      border: 2px dashed rgba(255,255,255,0.15);
+    }
+    .badge {
+      position: absolute;
+      top: 20px; right: -20px;
+      background: var(--brown-dark);
+      color: var(--caramel);
+      font-family: 'Playfair Display', serif;
+      font-size: 0.75rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 2rem;
+      font-style: italic;
+      box-shadow: 0 4px 16px rgba(44,26,14,0.25);
+      white-space: nowrap;
+    }
+    .chips {
+      position: absolute;
+      bottom: 30px; left: -10px;
+      display: flex;
+      gap: 0.4rem;
+    }
+    .chip-dot {
+      width: 12px; height: 12px;
+      background: var(--brown-dark);
+      border-radius: 50%;
+      opacity: 0.7;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      text-align: center;
+      padding: 2.5rem 5% 0;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+    .divider hr { flex: 1; border: none; border-top: 1px solid rgba(194,124,74,0.2); }
+    .divider span {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+      white-space: nowrap;
+    }
+
+    /* ── FILTER TABS ── */
+    .filters {
+      max-width: 1300px;
+      margin: 2rem auto 0;
+      padding: 0 5%;
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .filter-tab {
+      background: transparent;
+      border: 1.5px solid rgba(194,124,74,0.3);
+      color: var(--muted);
+      padding: 0.4rem 1.1rem;
+      border-radius: 2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-tab:hover { border-color: var(--caramel); color: var(--brown-mid); }
+    .filter-tab.active { background: var(--brown-dark); border-color: var(--brown-dark); color: var(--cream); }
+
+    /* ── PRODUCT GRID ── */
+    .grid {
+      max-width: 1300px;
+      margin: 2rem auto 5rem;
+      padding: 0 5%;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--warm-white);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(194,124,74,0.15);
+      transition: transform 0.3s, box-shadow 0.3s;
+      animation: fadeUp 0.6s ease both;
+      cursor: default;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(44,26,14,0.12); }
+
+    .card-img {
+      height: 190px;
+      background: linear-gradient(135deg, var(--blush), var(--caramel));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .card:hover .card-img img { transform: scale(1.06); }
+    .card-img::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: 0; right: 0;
+      height: 40px;
+      background: var(--warm-white);
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    }
+    .card-tag {
+      position: absolute;
+      top: 12px; left: 12px;
+      background: var(--brown-dark);
+      color: var(--cream);
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 0.25rem 0.65rem;
+      border-radius: 1rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+    .card-fav {
+      position: absolute;
+      top: 10px; right: 12px;
+      background: rgba(253,246,236,0.85);
+      border: none;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: transform 0.2s;
+      backdrop-filter: blur(4px);
+      z-index: 2;
+    }
+    .card-fav:hover { transform: scale(1.2); }
+    .card-fav.loved { color: #e04; }
+
+    .card-body { padding: 1.25rem 1.25rem 1.5rem; }
+    .card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+      margin-bottom: 0.3rem;
+    }
+    .card-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .card-price span {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--muted);
+      margin-left: 2px;
+    }
+    .add-btn {
+      background: var(--brown-dark);
+      color: var(--cream);
+      border: none;
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, transform 0.15s;
+      line-height: 1;
+    }
+    .add-btn:hover { background: var(--accent); transform: scale(1.1); }
+    .add-btn.added { background: var(--accent); animation: pop 0.3s ease; }
+
+    @keyframes pop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.35); }
+      100% { transform: scale(1); }
+    }
+
+    /* ── CART PANEL ── */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(44,26,14,0.5);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      backdrop-filter: blur(2px);
+    }
+    .cart-overlay.open { opacity: 1; pointer-events: all; }
+
+    .cart-panel {
+      position: fixed;
+      top: 0; right: 0;
+      height: 100%;
+      width: min(420px, 100vw);
+      background: var(--warm-white);
+      z-index: 201;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.32, 0, 0.08, 1);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -20px 0 60px rgba(44,26,14,0.2);
+    }
+    .cart-panel.open { transform: translateX(0); }
+
+    .cart-header {
+      padding: 1.5rem 1.75rem;
+      border-bottom: 1px solid rgba(194,124,74,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .cart-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+    }
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--muted);
+      line-height: 1;
+      transition: color 0.2s;
+    }
+    .close-btn:hover { color: var(--accent); }
+
+    .cart-items { flex: 1; overflow-y: auto; padding: 1.25rem 1.75rem; }
+    .cart-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: var(--muted);
+      gap: 0.75rem;
+      font-size: 0.9rem;
+    }
+    .cart-empty-icon { font-size: 3.5rem; }
+
+    .cart-item {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(194,124,74,0.1);
+      animation: fadeUp 0.3s ease;
+    }
+    .cart-item-emoji {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, var(--blush), var(--caramel));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      flex-shrink: 0;
+    }
+    .cart-item-info { flex: 1; }
+    .cart-item-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+    }
+    .cart-item-price { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .qty-btn {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(194,124,74,0.4);
+      background: none;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--brown-mid);
+      transition: all 0.15s;
+    }
+    .qty-btn:hover { background: var(--blush); border-color: var(--caramel); }
+    .qty-num { font-weight: 700; font-size: 0.9rem; min-width: 18px; text-align: center; }
+
+    .cart-footer {
+      padding: 1.5rem 1.75rem;
+      border-top: 1px solid rgba(194,124,74,0.15);
+    }
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+    .cart-total-label { font-size: 0.875rem; color: var(--muted); }
+    .cart-total-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--brown-dark);
+    }
+    .checkout-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 1rem;
+      border-radius: 3rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      box-shadow: 0 4px 20px rgba(212,98,42,0.3);
+    }
+    .checkout-btn:hover { background: #c0521e; transform: translateY(-1px); }
+    .checkout-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--brown-dark);
+      color: var(--cream);
+      padding: 0.75rem 1.5rem;
+      border-radius: 2rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      z-index: 300;
+      opacity: 0;
+      transition: opacity 0.3s, transform 0.3s;
+      pointer-events: none;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(44,26,14,0.3);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--brown-dark);
+      color: rgba(253,246,236,0.6);
+      text-align: center;
+      padding: 2.5rem 5%;
+      font-size: 0.82rem;
+    }
+    footer strong { color: var(--caramel); font-family: 'Playfair Display', serif; font-style: italic; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 3rem; }
+      .hero-text p { margin: 1rem auto 0; }
+      .hero-cta { justify-content: center; }
+      .hero-visual { order: -1; }
+      .cookie-big { width: 220px; height: 220px; font-size: 4rem; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">Crumbs <span>&</span> Co.</div>
+  <nav>
+    <a href="#">Shop</a>
+    <a href="#">About</a>
+    <a href="#">Gifting</a>
+    <a href="#">Wholesale</a>
+  </nav>
+  <button class="cart-btn" onclick="openCart()">
+    🛒 Cart <span class="cart-count" id="cartCount">0</span>
+  </button>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <h1>Baked with <em>love,</em> eaten with joy.</h1>
+    <p>Handcrafted artisan cookies made from heirloom recipes. Each batch is small, each bite unforgettable.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="document.querySelector('.grid').scrollIntoView({behavior:'smooth'})">Shop the Collection</button>
+      <button class="btn-outline">Our Story</button>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="cookie-big">🍪
+      <div class="badge">✦ Small Batch</div>
+      <div class="chips">
+        <div class="chip-dot"></div><div class="chip-dot"></div><div class="chip-dot"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION DIVIDER -->
+<div class="divider">
+  <hr>
+  <span>The Cookie Shelf</span>
+  <hr>
+</div>
+
+<!-- FILTERS -->
+<div class="filters">
+  <button class="filter-tab active" onclick="filterCookies('all', this)">All</button>
+  <button class="filter-tab" onclick="filterCookies('classic', this)">Classic</button>
+  <button class="filter-tab" onclick="filterCookies('seasonal', this)">Seasonal</button>
+  <button class="filter-tab" onclick="filterCookies('vegan', this)">Vegan</button>
+  <button class="filter-tab" onclick="filterCookies('gluten-free', this)">Gluten‑Free</button>
+</div>
+
+<!-- PRODUCT GRID -->
+<div class="grid" id="productGrid"></div>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<!-- CART PANEL -->
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <h2>Your Basket 🧺</h2>
+    <button class="close-btn" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🍪</div>
+      <p>Your basket is empty.</p>
+      <p>Add something delicious!</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-price" id="cartTotal">$0.00</span>
+    </div>
+    <button class="checkout-btn" id="checkoutBtn" onclick="checkout()" disabled>
+      Proceed to Checkout →
+    </button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Made with 🍪 by <strong>Crumbs & Co.</strong> — All cookies baked fresh daily.</p>
+  <p style="margin-top: 0.5rem;">© 2026 Crumbs & Co. All rights reserved.</p>
+</footer>
+
+<script>
+  const products = [
+    { id:1,  name:'Classic Choco Chip',    emoji:'🍪', price:3.50, category:'classic',      tag:'Bestseller', desc:'Brown butter, two kinds of chocolate, sea salt finish.',          img:'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600&auto=format&fit=crop' },
+    { id:2,  name:'Snickerdoodle Bliss',   emoji:'🌀', price:3.25, category:'classic',      tag:'Classic',    desc:'Cinnamon-sugar crust with a pillowy soft center.',               img:'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&auto=format&fit=crop' },
+    { id:3,  name:'Double Fudge Brownie',  emoji:'🍫', price:4.00, category:'classic',      tag:'Indulgent',  desc:'Triple chocolate with a molten core. Enough said.',              img:'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600&auto=format&fit=crop' },
+    { id:4,  name:'Maple Pecan Harvest',   emoji:'🍂', price:4.25, category:'seasonal',     tag:'Seasonal',   desc:'Vermont maple syrup, toasted pecans, autumn spices.',           img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0Mnq9Apk-UU49ikqe5ZPCGFLEYaVCk91H7w&s' },
+    { id:5,  name:'Cranberry Ginger Spice',emoji:'🫚', price:3.75, category:'seasonal',     tag:'Limited',    desc:'Tart cranberry meets warming ginger and cinnamon.',              img:'https://images.unsplash.com/photo-1512152272829-e3139592d56f?w=600&auto=format&fit=crop' },
+    { id:6,  name:'Matcha White Choc',     emoji:'🍵', price:4.50, category:'vegan',        tag:'Vegan',      desc:'Ceremonial-grade matcha, creamy vegan white chocolate.',        img:'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&auto=format&fit=crop' },
+    { id:7,  name:'Lemon Lavender',        emoji:'🌸', price:3.75, category:'vegan',        tag:'Vegan',      desc:'Zesty lemon curd with delicate French lavender.',               img:'https://www.havocinthekitchen.com/wp-content/uploads/2019/09/Lavender-Lemon-Curd-5.jpg.webp' },
+    { id:8,  name:'Almond Thumbprint',     emoji:'🫐', price:3.50, category:'gluten-free',  tag:'GF',         desc:'Gluten-free almond flour, raspberry jam center.',               img:'https://www.theconsciousplantkitchen.com/wp-content/uploads/2023/12/Almond-Flour-Thumbprint-Cookies.jpg' },
+    { id:9,  name:'Oat & Raisin Soul',     emoji:'🥣', price:3.00, category:'classic',      tag:'Comfort',    desc:'Old-fashioned rolled oats, plump raisins, cinnamon warmth.',   img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRe9HmqWJGS25rLNOZqGKN0ABrapvlcuRDKjw&s' },
+    { id:10, name:'Pumpkin Chai',          emoji:'🎃', price:4.25, category:'seasonal',     tag:'Seasonal',   desc:'Real pumpkin purée, chai spice, brown sugar glaze.',           img:'https://getinspiredeveryday.com/wp-content/uploads/2022/10/Pumpkin-Chai-Latte-Get-Inspired-Everyday-7.jpg' },
+    { id:11, name:'Coconut Macaroon',      emoji:'🥥', price:3.50, category:'gluten-free',  tag:'GF',         desc:'Toasted coconut, dark chocolate dipped base.',                  img:'https://images.unsplash.com/photo-1519915028121-7d3463d20b13?w=600&auto=format&fit=crop' },
+    { id:12, name:'Tahini Sesame',         emoji:'🌰', price:4.00, category:'vegan',        tag:'Vegan',      desc:'Nutty tahini, sesame seeds, honey-free & plant-based.',         img:'https://images.unsplash.com/photo-1620374643809-b77d36e7fe82?w=600&auto=format&fit=crop' },
+  ];
+
+  let cart = {};
+  let currentFilter = 'all';
+
+  function renderProducts(filter) {
+    const grid = document.getElementById('productGrid');
+    const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+    grid.innerHTML = '';
+    filtered.forEach((p, i) => {
+      const div = document.createElement('div');
+      div.className = 'card';
+      div.style.animationDelay = `${i * 0.07}s`;
+      div.innerHTML = `
+        <div class="card-img">
+          <span class="card-tag">${p.tag}</span>
+          <button class="card-fav" onclick="toggleFav(this)" title="Favourite">🤍</button>
+          <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.parentElement.style.fontSize='4.5rem';this.parentElement.innerHTML+='${p.emoji}'"/>
+        </div>
+        <div class="card-body">
+          <div class="card-name">${p.name}</div>
+          <div class="card-desc">${p.desc}</div>
+          <div class="card-footer">
+            <div class="card-price">$${p.price.toFixed(2)}<span>/ each</span></div>
+            <button class="add-btn" onclick="addToCart(${p.id}, this)" title="Add to cart">+</button>
+          </div>
+        </div>`;
+      grid.appendChild(div);
+    });
+  }
+
+  function filterCookies(cat, btn) {
+    currentFilter = cat;
+    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    renderProducts(cat);
+  }
+
+  function toggleFav(btn) {
+    btn.classList.toggle('loved');
+    btn.textContent = btn.classList.contains('loved') ? '❤️' : '🤍';
+  }
+
+  function addToCart(id, btn) {
+    const p = products.find(x => x.id === id);
+    cart[id] = cart[id] || { ...p, qty: 0 };
+    cart[id].qty++;
+    btn.classList.add('added');
+    setTimeout(() => btn.classList.remove('added'), 300);
+    updateCartUI();
+    showToast(`${p.emoji} ${p.name} added!`);
+  }
+
+  function updateCartUI() {
+    const items = Object.values(cart);
+    const count = items.reduce((s, i) => s + i.qty, 0);
+    const total = items.reduce((s, i) => s + i.qty * i.price, 0);
+    document.getElementById('cartCount').textContent = count;
+    document.getElementById('cartTotal').textContent = `$${total.toFixed(2)}`;
+    document.getElementById('checkoutBtn').disabled = count === 0;
+
+    const el = document.getElementById('cartItems');
+    if (items.length === 0) {
+      el.innerHTML = `<div class="cart-empty"><div class="cart-empty-icon">🍪</div><p>Your basket is empty.</p><p>Add something delicious!</p></div>`;
+      return;
+    }
+    el.innerHTML = items.map(i => `
+      <div class="cart-item">
+        <div class="cart-item-emoji">${i.emoji}</div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${i.name}</div>
+          <div class="cart-item-price">$${i.price.toFixed(2)} each</div>
+        </div>
+        <div class="qty-controls">
+          <button class="qty-btn" onclick="changeQty(${i.id}, -1)">−</button>
+          <span class="qty-num">${i.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${i.id}, 1)">+</button>
+        </div>
+      </div>`).join('');
+  }
+
+  function changeQty(id, delta) {
+    if (!cart[id]) return;
+    cart[id].qty += delta;
+    if (cart[id].qty <= 0) delete cart[id];
+    updateCartUI();
+  }
+
+  function openCart() {
+    document.getElementById('cartPanel').classList.add('open');
+    document.getElementById('cartOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeCart() {
+    document.getElementById('cartPanel').classList.remove('open');
+    document.getElementById('cartOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2000);
+  }
+
+  function checkout() {
+    const items = Object.values(cart);
+    const total = items.reduce((s, i) => s + i.qty * i.price, 0);
+    closeCart();
+    setTimeout(() => {
+      showToast(`✅ Order placed! Total: $${total.toFixed(2)}`);
+      cart = {};
+      updateCartUI();
+    }, 400);
+  }
+
+  // Init
+  renderProducts('all');
+</script>
+</body>
+</html>
